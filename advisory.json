@@ -1,0 +1,99 @@
+{
+  "schema": "cve-repo-advisory/1",
+  "repo": "Teycir/supergateway-security-research",
+  "as_of": "2026-12-07",
+  "source_of_truth": "This repository's own files. Null means not recorded here; never infer or invent values.",
+  "title": "Supergateway: unauthenticated DoS (SGW-2026-001) and Cross-Site WebSocket Hijacking (SGW-2026-002)",
+  "product": {
+    "name": "supercorp-ai/supergateway (MCP stdio<->network bridge)",
+    "upstream": "https://github.com/supercorp-ai/supergateway"
+  },
+  "summary": "Two independently reproducible vulnerabilities with working exploits, captured proof and a validated patch: prototype-chain `sessionId` crash (stdio -> SSE) and missing `Origin` validation (stdio -> WS).",
+  "affected": "Verified against supergateway 4.2.2, commit 5ad19d39c033fde33f18c2edefa996771980aafe (tag v4.2.2-4-g5ad19d3), Node.js 22.21.0, Linux",
+  "fix_status": "Validated patch included in patches/; upstream fix status not recorded in README",
+  "cwe": [
+    "CWE-248",
+    "CWE-532",
+    "CWE-754",
+    "CWE-1385"
+  ],
+  "findings": [
+    {
+      "id": "SGW-2026-001",
+      "title": "Unauthenticated remote DoS via prototype-chain `sessionId` (stdio -> SSE)",
+      "severity": "High",
+      "cvss_version": "3.1",
+      "cvss_score": 7.5,
+      "cvss_vector": null,
+      "cwe": [
+        "CWE-248",
+        "CWE-754"
+      ],
+      "cve": "CVE-2026-131857",
+      "status": "CVE assigned",
+      "note": null
+    },
+    {
+      "id": "SGW-2026-002",
+      "title": "Cross-Site WebSocket Hijacking, no `Origin` check (stdio -> WS)",
+      "severity": "High",
+      "cvss_version": "3.1",
+      "cvss_score": 8.1,
+      "cvss_vector": null,
+      "cwe": [
+        "CWE-1385"
+      ],
+      "cve": "CVE-2026-132121",
+      "status": "CVE assigned",
+      "note": null
+    },
+    {
+      "id": "RT-03",
+      "title": "Full JSON-RPC requests logged at `info` (credentials, tool arguments)",
+      "severity": "Medium",
+      "cvss_version": "3.1",
+      "cvss_score": 6.4,
+      "cvss_vector": null,
+      "cwe": [
+        "CWE-532"
+      ],
+      "cve": null,
+      "status": "Included with SGW-2026-001",
+      "note": null
+    }
+  ],
+  "cve": {
+    "ids": [
+      "CVE-2026-131857",
+      "CVE-2026-132121"
+    ],
+    "status": "Both assigned by VulnCheck (README; screenshots in assignedCVE/)"
+  },
+  "related_cves": [],
+  "disclosure": "VulnCheck CNA, submitted 2026-11-17 (8d6ec57c-cd0e-4ea1-9727-4608822f3442 for SGW-2026-001, 844df8d2-8b17-4072-8af1-ea68aab893fe for SGW-2026-002); advisories in advisories/",
+  "status": "Both CVEs assigned.",
+  "notes": [
+    "Has a Makefile and scripts/ for reproduction, and a .github/ directory."
+  ],
+  "files": {
+    "readme": "README.md",
+    "reports": [],
+    "status_records": [],
+    "poc": [
+      "pocs/"
+    ],
+    "evidence": [
+      "evidence/"
+    ],
+    "submission": [
+      "advisories/"
+    ],
+    "disclosure": [],
+    "assigned_cve_records": [
+      "assignedCVE/"
+    ],
+    "checksums": [
+      "SHA256SUMS"
+    ]
+  }
+}
